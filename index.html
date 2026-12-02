@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Task & Study Planner — Kanban Board</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h1>Study Planner &amp; Kanban Board</h1>
+        <p class="subtitle">Organize coursework, coding practice, and project milestones.</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="seed-btn" type="button" class="btn-secondary">Load Sample Tasks</button>
+        <button id="export-btn" type="button" class="btn-secondary">Export JSON</button>
+        <button id="theme-toggle" type="button" class="btn-secondary" aria-label="Toggle dark mode">Dark Mode</button>
+      </div>
+    </header>
+
+    <section class="card progress-card" aria-label="Study progress">
+      <div class="progress-header">
+        <span id="progress-label">0 of 0 tasks completed</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Add Study Task</h2>
+      <form id="task-form" class="task-form">
+        <input id="task-title" type="text" placeholder="e.g. Solve 5 LeetCode Medium array problems" maxlength="100" required />
+        <input id="task-subject" type="text" placeholder="Subject (e.g. DSA, Java, Web)" maxlength="24" required />
+        <select id="task-priority" aria-label="Priority">
+          <option value="High">High Priority</option>
+          <option value="Medium" selected>Medium Priority</option>
+          <option value="Low">Low Priority</option>
+        </select>
+        <input id="task-due" type="date" aria-label="Due date" />
+        <button type="submit" class="btn-primary">Add Task</button>
+      </form>
+    </section>
+
+    <section class="filters-bar">
+      <input id="search-input" type="search" placeholder="Search tasks or subjects..." aria-label="Search tasks" />
+      <select id="priority-filter" aria-label="Filter by priority">
+        <option value="All">All Priorities</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+    </section>
+
+    <section class="board" aria-label="Kanban columns">
+      <div class="column" data-status="todo">
+        <div class="column-header">
+          <h2>To Do</h2>
+          <span class="col-count" id="count-todo">0</span>
+        </div>
+        <div class="task-list" id="list-todo"></div>
+      </div>
+
+      <div class="column" data-status="in_progress">
+        <div class="column-header">
+          <h2>In Progress</h2>
+          <span class="col-count" id="count-in_progress">0</span>
+        </div>
+        <div class="task-list" id="list-in_progress"></div>
+      </div>
+
+      <div class="column" data-status="done">
+        <div class="column-header">
+          <h2>Done</h2>
+          <span class="col-count" id="count-done">0</span>
+        </div>
+        <div class="task-list" id="list-done"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
